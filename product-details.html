@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - ميلاد ستور</title>
+          <link rel="icon" href="Images/Melad_Store_logo.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product-details-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .product-gallery {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .main-image-container {
+            position: relative;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .thumbnail:hover, .thumbnail.active {
+            border-color: #3498db;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .product-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #777;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+        
+        .product-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .add-to-cart-btn {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .back-btn {
+            padding: 12px 25px;
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        /* زوم الصورة */
+        .zoom-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: zoom-out;
+        }
+        
+        .zoomed-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .close-zoom {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .main-image {
+                height: 300px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+
+
+       <header>
+
+        <div class="top-bar">
+            <div class="logo d-flex justify-content-center     align-items: center">
+               
+                <img src="Images/Logo/logo arabic.jpg" style="width: 250px; height: 60px;"/>
+                 <h1  style="line-height: 80px;"> </h1>
+               
+
+             
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="ابحث عن منتجات...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+
+            <div class="user-actions">
+              
+              
+                  <a href="register.html"><i class="fa-solid fa-user-plus"></i></a>
+                       <div class="cart-icon-container">
+                        <a href="cart.html" class="cart-link">
+                 <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+           </a>
+            </div>
+              
+
+                  <a href="login.html"><i class="fa-solid fa-user-lock"></i></a>
+            </div>
+
+                    <div class="language-dropdown">
+        <button class="language-btn">
+            <span class="flag-icon flag-icon-eg"></span> 
+            العربية
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="language-dropdown-content">
+            <a href="#" data-lang="ar">
+            <span class="flag-icon flag-icon-eg"></span> 
+            العربية
+            </a>
+            <a href="#" data-lang="en">
+            <span class="flag-icon flag-icon-us"></span> 
+            English
+            </a>
+        </div>
+        </div>
+
+        </div>
+        
+
+    <div class="offers-bar">
+        <marquee behavior="scroll" direction="right">
+            خصم 20% على جميع الأدوات الكهربائية هذا الأسبوع فقط - خصم 15% على الدهانات - عرض خاص على قطع الغيار
+        </marquee>
+    </div>
+
+  
+    </header>
+
+
+
+    <div class="product-details-container">
+        <div class="product-gallery">
+            <div class="main-image-container" id="mainImageContainer">
+                <img src="" alt="صورة المنتج" class="main-image" id="mainImage">
+            </div>
+            <div class="thumbnail-container" id="thumbnailContainer">
+      
+            </div>
+        </div>
+        
+        <div class="product-info">
+            <h1 class="product-title" id="productTitle"></h1>
+            <div class="product-price">
+                <span id="productPrice"></span>
+                <span class="old-price" id="oldPrice"></span>
+            </div>
+            <div class="product-description">
+                <h3>وصف المنتج</h3>
+                <p id="productDescription">هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق.</p>
+                
+                <h3>مواصفات المنتج</h3>
+                <ul id="productSpecs">
+                   
+                </ul>
+            </div>
+            
+            <div class="product-actions">
+                <button class="add-to-cart-btn" id="addToCartBtn">أضف إلى السلة</button>
+                <a href="index.html" class="back-btn">العودة للمتجر</a>
+            </div>
+        </div>
+    </div>
+
+<!--    
+    <footer>
+
+        <div class="container"></div>
+
+        <div class="footer-content">
+            <div class="footer-section">
+                   <h3> الميلاد ستورز</h3>
+                <p>مكان واحد فيه كل حاجه مش محتاج تطلع </p>
+            
+               
+            </div>
+       
+            <div class="footer-section">
+            <h3>موقعنا</h3>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.123456789!2d30.842849!3d29.309951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnmv4g5Mzk!5e0!3m2!1sar!2seg!4v1631234567890!5m2!1sar!2seg&key=YOUR_API_KEY" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;  متجر  الميلاد ستور. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer> -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+
+      <!-- قسم معلومات -->
+      <div class="footer-section about">
+        <h3>الميلاد ستور</h3>
+        <p>عالم من المنتجات بين يديك</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- قسم روابط سريعة -->
+      <div class="footer-section links">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#ProductStars"> المنجات المميزه</a></li>
+             <li><a href="#HighRecomand">المنتجات الاكثر مبيعا</a></li>
+          <li><a href="#Whoarewe">من نحن</a></li>
+          <li><a href="#communication">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <!-- قسم الموقع -->
+      <div class="footer-section map">
+        <h3>موقعنا</h3>
+        <div class="map-container">
+               <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.123456789!2d30.842849!3d29.309951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnmv4g5Mzk!5e0!3m2!1sar!2seg!4v1631234567890!5m2!1sar!2seg&key=YOUR_API_KEY" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- الحقوق -->
+    <div class="footer-bottom">
+      <p>&copy; 2025 متجر الميلاد ستور | جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+
+
+    <script>
+
+        const products = [
+            {
+                name: "مفك كهربائي محترف",
+                images: ["Images/5.jpg", "Images/2.jpg", "Images/3.jpg"],
+                price: "450 جنيه",
+                oldPrice: "550 جنيه",
+                description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل. مثالي للأعمال المنزلية والمحترفين.",
+                specs: [
+                    "قوة 12 فولت",
+                    "يشمل 20 رأس مختلف",
+                    "بطارية ليثيوم قابلة لإعادة الشحن",
+                    "سرعة متغيرة من 0 إلى 850 دورة في الدقيقة"
+                ]
+            },
+            {
+                name: "شنيور هيلتي 650 وات",
+                images: ["Images/11.jpg", "Images/4.jpg", "Images/6.jpg"],
+                price: "1200 جنيه",
+                oldPrice: "1400 جنيه",
+                description: "شنيور هيلتي بقوة 650 وات مع خاصية المطرقة. مثالي للحفر في الخرسانة والحجر.",
+                specs: [
+                    "قوة 650 وات",
+                    "سرعة 0-3000 دورة في الدقيقة",
+                    "نظام مطرقة بقوة 2.7 جول",
+                    "يشمل مجموعة من الرؤوس"
+                ]
+            },
+         {
+        name: "ماكينة لحام 250 أمبير",
+        images: ["Images/2.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "3200 جنيه",
+        oldPrice: "7200 جنيه", 
+        description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "طقم أدوات كهربائية 32 قطعة",
+        images: ["Images/3.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "750 جنيه",
+        oldPrice: "3200 جنيه",
+         description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "منشار دائري 1200 وات",
+        images: ["Images/4.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "1800 جنيه",
+        oldPrice: "5600",
+         description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "مسدس سيليكون حراري",
+        images: ["Images/6.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "350 جنيه",
+        oldPrice: "400 جنيه", 
+        description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "ماكينة غسيل ضغط عالي",
+        images: ["Images/7.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "2500 جنيه",
+        oldPrice: "3000 جنيه", 
+        description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "كمبروسر هواء 50 لتر",
+        images: ["Images/9.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "4200 جنيه",
+        oldPrice: "4500 جنيه",
+         description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "منشار دائري 1200 وات",
+        images: ["Images/4.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "1800 جنيه",
+        oldPrice: "3500",
+         description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "مسدس سيليكون حراري",
+        images: ["Images/6.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "350 جنيه",
+        oldPrice: "400 جنيه", 
+        description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "ماكينة غسيل ضغط عالي",
+        images: ["Images/7.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "2500 جنيه",
+        oldPrice: "3000 جنيه", 
+        description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    },
+    {
+        name: "كمبروسر هواء 50 لتر",
+        images: ["Images/9.jpg", "Images/2.jpg", "Images/3.jpg"],
+        price: "4200 جنيه",
+        oldPrice: "4500 جنيه",
+         description: "مفك كهربائي محترف بقوة 12 فولت مع مجموعة متنوعة من الرؤوس القابلة للتبديل.",
+        specs: [
+            "قوة 12 فولت",
+            "يشمل 20 رأس مختلف",
+            "بطارية ليثيوم قابلة لإعادة الشحن"
+        ]
+    }
+         
+        ];
+
+      
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+        const product = products[productId];
+
+        document.getElementById('productTitle').textContent = product.name;
+        document.getElementById('productPrice').textContent = product.price;
+        
+        if (product.oldPrice) {
+            document.getElementById('oldPrice').textContent = product.oldPrice;
+        } else {
+            document.getElementById('oldPrice').style.display = 'none';
+        }
+        
+       
+        const specsList = document.getElementById('productSpecs');
+        product.specs.forEach(spec => {
+            const li = document.createElement('li');
+            li.textContent = spec;
+            specsList.appendChild(li);
+        });
+
+    
+        const mainImage = document.getElementById('mainImage');
+        const thumbnailContainer = document.getElementById('thumbnailContainer');
+        
+        
+        mainImage.src = product.images[0];
+        
+        product.images.forEach((image, index) => {
+            const thumbnail = document.createElement('img');
+            thumbnail.src = image;
+            thumbnail.className = 'thumbnail';
+            if (index === 0) thumbnail.classList.add('active');
+            
+            thumbnail.addEventListener('click', () => {
+                mainImage.src = image;
+                document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                thumbnail.classList.add('active');
+            });
+            
+            thumbnailContainer.appendChild(thumbnail);
+        });
+
+        const mainImageContainer = document.getElementById('mainImageContainer');
+        mainImageContainer.addEventListener('click', () => {
+            const zoomOverlay = document.createElement('div');
+            zoomOverlay.className = 'zoom-overlay';
+            
+            const zoomedImg = document.createElement('img');
+            zoomedImg.src = mainImage.src;
+            zoomedImg.className = 'zoomed-image';
+            
+            const closeBtn = document.createElement('span');
+            closeBtn.className = 'close-zoom';
+            closeBtn.innerHTML = '&times;';
+            
+            zoomOverlay.appendChild(zoomedImg);
+            zoomOverlay.appendChild(closeBtn);
+            document.body.appendChild(zoomOverlay);
+            
+            closeBtn.addEventListener('click', () => {
+                document.body.removeChild(zoomOverlay);
+            });
+            
+            zoomOverlay.addEventListener('click', (e) => {
+                if (e.target === zoomOverlay) {
+                    document.body.removeChild(zoomOverlay);
+                }
+            });
+        });
+
+        document.getElementById('addToCartBtn').addEventListener('click', () => {
+            let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+            
+            const existingItemIndex = cartItems.findIndex(item => 
+                item.name === product.name && item.price === product.price
+            );
+            
+            if (existingItemIndex >= 0) {
+               
+                if (!cartItems[existingItemIndex].quantity) {
+                    cartItems[existingItemIndex].quantity = 1;
+                }
+                cartItems[existingItemIndex].quantity += 1;
+            } else {
+              
+                const productToAdd = {
+                    name: product.name,
+                    price: product.price,
+                    oldPrice: product.oldPrice,
+                    image: product.images[0],
+                    quantity: 1
+                };
+                cartItems.push(productToAdd);
+            }
+            
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+            
+            // تحديث العداد
+            const totalItems = cartItems.reduce((total, item) => total + (item.quantity || 1), 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+            
+            alert('تم إضافة المنتج إلى السلة');
+        });
+
+
+
+
+
+
+
+
+
+
+function loadCartCount() {
+    try {
+        const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+        const itemsCount = cartItems.length;
+        const cartCountElement = document.querySelector('.cart-count');
+        if (cartCountElement) {
+            cartCountElement.textContent = itemsCount;
+        } else {
+            console.error("Element with class 'cart-count' not found");
+        }
+    
+    } catch (e) {
+        console.error("Error parsing cart items:", e);
+        alert("حدث خطأ أثناء تحميل السلة");
+    }
+}
+
+window.addEventListener('DOMContentLoaded', loadCartCount);
+
+
+    </script>
+</body>
+</html>

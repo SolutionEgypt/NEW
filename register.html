@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل مستخدم جديد - ميلاد ستور</title>
+
+
+          <link rel="icon" href="Images/Melad_Store_logo.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    
+        .register-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .register-container h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .register-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .login-link a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .form-footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="logo">
+           
+                 <h1  style="line-height: 50px;">الميلاد ستورز</h1>
+            </div>
+            <div class="user-actions">
+                <a href="index.html"><i class="fas fa-home"></i></a>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="register-container">
+        <h2>تسجيل مستخدم جديد</h2>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="fullname">الاسم بالكامل</label>
+                <input type="text" id="fullname" name="fullname" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">رقم الهاتف</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">تأكيد كلمة المرور</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+            
+
+                       <div class="form-group">
+             <label for="userImage">صورة المستخدم</label>
+             <input type="file" id="userImage" name="userImage" accept="image/*">
+
+             <div class="image-preview">
+             <img id="imagePreview" src="#" alt="معاينة الصورة" style="display: none; max-width: 150px; max-height: 150px; margin-top: 10px; border-radius: 50%;">
+             </div>
+
+            </div>
+
+
+
+            <button type="submit" class="register-btn">تسجيل حساب جديد</button>
+            
+
+            <div class="login-link">
+                لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a>
+            </div>
+
+           
+ 
+        </form>
+        
+        <div class="form-footer">
+            <p>بتسجيلك في الموقع، فإنك توافق على <a href="#">شروط الاستخدام</a> و<a href="#">سياسة الخصوصية</a></p>
+        </div>
+
+
+
+    </div>
+
+<!-- 
+  <footer>
+
+        <div class="container"></div>
+
+        <div class="footer-content">
+            <div class="footer-section">
+                   <h3> الميلاد ستورز</h3>
+                <p>مكان واحد فيه كل حاجه مش محتاج تطلع </p>
+            
+               
+            </div>
+       
+            <div class="footer-section">
+            <h3>موقعنا</h3>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.123456789!2d30.842849!3d29.309951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnmv4g5Mzk!5e0!3m2!1sar!2seg!4v1631234567890!5m2!1sar!2seg&key=YOUR_API_KEY" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;  متجر  الميلاد ستور. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer> -->
+
+    <footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+
+      <!-- قسم معلومات -->
+      <div class="footer-section about">
+        <h3>الميلاد ستور</h3>
+        <p>عالم من المنتجات بين يديك</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- قسم روابط سريعة -->
+      <div class="footer-section links">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#ProductStars"> المنجات المميزه</a></li>
+             <li><a href="#HighRecomand">المنتجات الاكثر مبيعا</a></li>
+          <li><a href="#Whoarewe">من نحن</a></li>
+          <li><a href="#communication">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <!-- قسم الموقع -->
+      <div class="footer-section map">
+        <h3>موقعنا</h3>
+        <div class="map-container">
+               <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.123456789!2d30.842849!3d29.309951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnmv4g5Mzk!5e0!3m2!1sar!2seg!4v1631234567890!5m2!1sar!2seg&key=YOUR_API_KEY" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- الحقوق -->
+    <div class="footer-bottom">
+      <p>&copy; 2025 متجر الميلاد ستور | جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+
+    <script>
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+ 
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+      
+            if (password !== confirmPassword) {
+                alert('كلمة المرور غير متطابقة!');
+                return;
+            }
+            
+       
+            const userData = {
+                fullname,
+                email,
+                phone,
+                password
+            };
+            
+            localStorage.setItem('userData', JSON.stringify(userData));
+            
+      
+            alert('تم تسجيل حسابك بنجاح! سيتم توجيهك إلى الصفحة الرئيسية.');
+            
+        
+            window.location.href = 'index.html';
+        });
+
+
+  
+
+    
+
+    document.getElementById('userImage').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('imagePreview');
+    
+    if (file) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            //حرام عليا بجد لما اكتب كلمه target 
+            //والف حوالين نفسي الوقت دا كله
+            //
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        }
+        
+        reader.readAsDataURL(file);
+    } else {
+        preview.style.display = 'none';
+    }
+});
+
+  
+
+    </script>
+</body>
+</html>

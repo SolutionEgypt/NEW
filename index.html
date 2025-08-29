@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+  
+          <title>الميلاد ستورز</title>
+          <link rel="icon" href="Images/Melad_Store_logo.ico" type="image/x-icon">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<body>
+
+
+
+
+
+
+
+    <header>
+
+        <div class="top-bar">
+            <div class="logo d-flex justify-content-center     align-items: center">
+               
+                <img src="Images/Logo/logo arabic.jpg" style="width: 250px; height: 100px;"/>
+                 <h1  style="line-height: 80px;"> </h1>
+               
+
+             
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="ابحث عن منتجات...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+
+            <div class="user-actions">
+              
+              
+                  <a href="register.html"><i class="fa-solid fa-user-plus"></i></a>
+                       <div class="cart-icon-container">
+                        <a href="cart.html" class="cart-link">
+                 <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+           </a>
+            </div>
+              
+
+                  <a href="login.html"><i class="fa-solid fa-user-lock"></i></a>
+            </div>
+
+                    <div class="language-dropdown">
+        <button class="language-btn">
+            <span class="flag-icon flag-icon-eg"></span> 
+            العربية
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="language-dropdown-content">
+            <a href="#" data-lang="ar">
+            <span class="flag-icon flag-icon-eg"></span> 
+            العربية
+            </a>
+            <a href="#" data-lang="en">
+            <span class="flag-icon flag-icon-us"></span> 
+            English
+            </a>
+        </div>
+        </div>
+
+        </div>
+        
+
+    <div class="offers-bar">
+        <marquee behavior="scroll" direction="right">
+            خصم 20% على جميع الأدوات الكهربائية هذا الأسبوع فقط - خصم 15% على الدهانات - عرض خاص على قطع الغيار
+        </marquee>
+    </div>
+
+  
+    </header>
+
+
+
+
+
+
+
+
+<section class="main-layout AsContainer">
+    
+    <nav class="main-menu">
+        <ul>
+            <!-- <li><a href="#" class="browse-menu">تصفح اقسامنا</a></li> -->
+       
+              <li><a href="category.html">الأدوات الكهربائية</a></li>
+            <li><a href="category.html">الأدوات الصحية</a></li>
+            <li><a href="category.html">الدهانات</a></li>
+            <li><a href="category.html">قطع غيار</a></li>
+               <li><a href="category.html">العدد والمعدات الكهربائية</a></li>
+                <li><a href="category.html">   الآلات الزراعية</a></li>
+                <li><a href="category.html">السيور والبلى</a></li>
+                <li><a href="category.html"> الخردوات وادوات الصيد</a></li>
+                <li><a href="category.html">مستلزمات الغاز والتبريد</a></li>
+                <li><a href="category.html">الكترونيات</a></li>
+        </ul>
+    </nav>
+
+
+ <section class="slider ">
+
+
+
+        <div class="slide active">
+            <img src="Images/Slides/sl_1.png" alt="عروض خاصة">
+        </div>
+
+
+
+        
+        <div class="slide">
+            <img src="Images/Slides/sl_adwatkahraba.png" alt="أدوات كهربيه">
+        </div>
+
+        <div class="slide">
+            <img src="Images/Slides/sl_adwatsahya.png" alt="أدوات صحية">
+        </div>
+
+
+         <div class="slide">
+            <img src="Images/Slides/sl_dehanatwedecorat.png" alt="ادوات الدهان ">
+        </div>
+
+         <div class="slide">
+            <img src="Images/Slides/sl_quatakheiarandmoteskal.png" alt="أدوات صحية">
+        </div>
+
+
+           <div class="slide">
+            <img src="Images/Slides/sl_modatkahraba.png" alt="العدد والمعدات الكهربيه">
+        </div>
+
+        
+           <div class="slide">
+            <img src="Images/Slides/sl_rayanadwat.png" alt="الالات الزراعيه">
+        </div>
+
+           <div class="slide">
+            <img src="Images/Slides/sl_seorandbal.png" alt="السيور والبلي">
+        </div>
+
+         <div class="slide">
+            <img src="Images/Slides/sl_adwatsead.png" alt="الخردوات وادوات الصيد">
+        </div>
+
+        
+         <div class="slide">
+            <img src="Images/Slides/sr_tabread.png" alt="مستلزمات الغاز والتبريد">
+        </div>
+           <div class="slide">
+            <img src="Images/Slides/sl_electro.png" alt="مستلزمات الغاز والتبريد">
+        </div>
+
+
+
+
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+    </section>
+
+   
+</section>
+
+
+
+
+  
+
+ <section class="categories">
+    <h2>تصفح أقسامنا</h2>
+    <div class="category-grid">
+
+     
+           <div class="category-card">
+            <img src="Images/Category/cat_kahraba.jpg" alt="أدوات كهربائية">
+            <h3>الأدوات الكهربائية والإضاءات الحديثة</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+
+
+ <div class="category-card">
+         <img src="Images/Category/cat_spaka.jpg" alt="أدوات صحية">
+            <h3>الأدوات الصحية</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+
+
+          
+         <div class="category-card">
+           <img src="Images/Category/cat_decor.jpg" alt="دهانات">
+            <h3>الدهانات والديكورات</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+ <div class="category-card">
+             <img src="Images/Category/cat_accesor.jpg" alt="قطع غيار">
+            <h3>قطع غيار</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+
+
+         <div class="category-card">
+          <img src="Images/Category/cat_modeat.jpg" alt=">عدد ومعدات">
+            <h3>عدد ومعدات</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+
+           <div class="category-card">
+            <img src="Images//Category/cat_rayzera.jpg" alt="ري">
+            <h3>الري الحديث</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+        
+   <div class="category-card">
+            <img src="Images/Category/cat_seor.jpg" alt="سيور">
+            <h3>السيور والبلي</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+        <div class="category-card">
+            <img src="Images/Category/cat_khrdwat.jpg" alt="صيد">
+            <h3>الخردوات والصيد</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+              <div class="category-card">
+            <img src="Images/Category/cat_lawazem.jpg" alt="غاز">
+            <h3>مستلزمات الغاز</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+
+
+          
+      
+        
+   
+
+        
+        
+      
+      
+     
+  
+        <div class="category-card">
+            <img src="Images/Category/cat_alacton.jpg" alt="الكترونيات">
+            <h3>الكترونيات ومراقبة</h3>
+            <a href="category.html">استكشف الآن</a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+    <!-- <section class="featured-products">
+  <h2>المنتجات المميزه  </h2>
+
+
+  <div id="bestseller" class="product-grid tab-content "></div>
+  <div id="discount" class="product-grid tab-content"></div>
+
+</section>
+
+
+   <section class="featured-products">
+  <h2>المنتجات الاكثر مبيعا  </h2>
+
+ 
+
+  <div id="bestsellerForMoreThan" class="product-grid tab-content "></div>
+  <div id="discountForMoreThan" class="product-grid tab-content"></div>
+
+</section> -->
+
+
+  <!-- المنتجات المميزة -->
+  <section id="ProductStars" class="featured-products ">
+    <h2>المنتجات المميزه</h2>
+    <div class="swiper mySwiper1">
+      <div class="swiper-wrapper" id="bestseller"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <!-- الأكثر مبيعا -->
+  <section id="HighRecomand" class="featured-products">
+    <h2>المنتجات الاكثر مبيعا</h2>
+    <div class="swiper mySwiper2">
+      <div class="swiper-wrapper" id="bestsellerForMoreThan"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+
+
+ <section id="communication" class="communication">
+
+            <h2 class="baseseconddrycolor">تواصل مع الإدارة</h2>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>طرق التواصل</h3>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span>الدعم الفني</span>
+                                <p>0100000000000000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span>المبيعات</span>
+                                <p>0100000000000000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <span>البريد الإلكتروني</span>
+                                <p>info@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-media">
+                        <h4>تابعنا على وسائل التواصل الاجتماعي</h4>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <form>
+                    <div class="form-group">
+                        <label for="name">الاسم</label>
+                        <input type="text" id="name" placeholder="أدخل اسمك بالكامل" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="example@domain.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">رسالتك</label>
+                        <textarea id="message" placeholder="اكتب رسالتك هنا..." rows="5" required></textarea>
+                    </div>
+                    
+                    <button  class="seconddrycolor" type="submit">إرسال الرسالة</button>
+                </form>
+            </div>
+
+    </section>
+
+
+
+
+
+
+    <section  id="Whoarewe" class="Whoarewe">
+        <div class="decoration decoration-1"></div>
+        <div class="decoration decoration-2"></div>
+        
+        <div class="container">
+            <h2 class="baseseconddrycolor">من نحن</h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        نحن شركة <strong style="color: red;"> الميلاد للتجاره العامه</strong>
+شركه مصريه تاسست عام 1983 على يدي صاحبها الحاج ميلاد عبد الصادق وزوجته الحاجه أم عبد الله
+                    </p>
+                    <p>
+                       تختص الشركه في مجالات كثيره من العمل بما يخدم كافه المواطنين في كل ما يحتاجون إليه مع اختلاف متطلبات ورغبات كافه الناس نعمل جاهدين عبر هذه السنين الطويله على نيل رضا زبائننا وبكم نسعى دائماً أن نكون في المقدمه
+                    </p>
+                    <p>الميلاد للتجاره تعني الثقه والأمان والتميز أنت إذا أخترت الميلاد فثق أنك في أمان</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="Images/Logo/logo arabic.jpg" alt="صورة عن الشركة">
+                </div>
+            </div>
+            
+            <!-- <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون الرواد في تقديم الحلول التقنية المبتكرة التي تسهم في تحسين حياة الأفراد والمجتمعات في العالم العربي.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>رسالتنا</h3>
+                    <p>تطوير منتجات وخدمات تقنية عالية الجودة، تلبي احتياجات عملائنا وتتفوق على توقعاتهم، مع الالتزام بأعلى معايير الجودة والأخلاقيات المهنية.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>قيمنا</h3>
+                    <p>الابتكار، الجودة، النزاهة، العمل الجماعي، ورضا العملاء هي القيم الأساسية التي تقود عملنا وعلاقاتنا.</p>
+                </div>
+            </div> -->
+
+
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">+42</div>
+                    <div class="stat-text">سنة من الخبرة</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">+500</div>
+                    <div class="stat-text">عميل راضٍ</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">+50</div>
+                    <div class="stat-text">خبير متخصص</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">+120</div>
+                    <div class="stat-text">مشروع ناجح</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+<!-- 
+    <footer>
+
+        <div class="container"></div>
+
+        <div class="footer-content">
+            <div class="footer-section">
+                
+              <h3> الميلاد ستور</h3>
+                          
+                <p> عالم من المنجات بين يديك </p>
+            
+               
+            </div>
+       
+            <div class="footer-section">
+            <h3>موقعنا</h3>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.123456789!2d30.842849!3d29.309951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnmv4g5Mzk!5e0!3m2!1sar!2seg!4v1631234567890!5m2!1sar!2seg&key=YOUR_API_KEY" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;  متجر  الميلاد ستور. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer> -->
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+
+      <!-- قسم معلومات -->
+      <div class="footer-section about">
+        <h3>الميلاد ستور</h3>
+        <p>عالم من المنتجات بين يديك</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- قسم روابط سريعة -->
+      <div class="footer-section links">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#ProductStars"> المنجات المميزه</a></li>
+             <li><a href="#HighRecomand">المنتجات الاكثر مبيعا</a></li>
+          <li><a href="#Whoarewe">من نحن</a></li>
+          <li><a href="#communication">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <!-- قسم الموقع -->
+      <div class="footer-section map">
+        <h3>موقعنا</h3>
+        <div class="map-container">
+               <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.123456789!2d30.842849!3d29.309951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnmv4g5Mzk!5e0!3m2!1sar!2seg!4v1631234567890!5m2!1sar!2seg&key=YOUR_API_KEY" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- الحقوق -->
+    <div class="footer-bottom">
+      <p>&copy; 2025 متجر الميلاد ستور | جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+
+
+
+
+
+    <script src="main.js"></script>
+    
+</body>
+</html>
